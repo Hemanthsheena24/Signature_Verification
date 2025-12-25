@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Signature Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-signature"></i>
+                <span>SignatureVerify</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Advanced</span> Signature Verification
+                </h1>
+                <p class="hero-subtitle">
+                    Verify handwritten signatures with cutting-edge AI technology using OCR Linesweep features and SVM classification
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number"><i class="fas fa-bolt"></i></div>
+                        <div class="stat-label">Real-time</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number"><i class="fas fa-shield-alt"></i></div>
+                        <div class="stat-label">Secure</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="signature-animation">
+                    <i class="fas fa-signature"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="upload">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Verify Your Signatures</h2>
+                    <p>Upload the original and test signatures for instant verification</p>
+                </div>
+
+                <form action="/verify" method="post" enctype="multipart/form-data" class="upload-form">
+                    <div class="upload-grid">
+                        <div class="upload-card">
+                            <div class="card-header">
+                                <i class="fas fa-file-signature"></i>
+                                <h3>Original Signature</h3>
+                            </div>
+                            <div class="file-drop-zone" id="original-drop">
+                                <input type="file" id="original" name="original" accept="image/*" required>
+                                <div class="drop-content">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Drag & drop or click to upload</p>
+                                    <span class="file-info">Supported: JPG, PNG, GIF</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="upload-card">
+                            <div class="card-header">
+                                <i class="fas fa-search"></i>
+                                <h3>Test Signature</h3>
+                            </div>
+                            <div class="file-drop-zone" id="test-drop">
+                                <input type="file" id="test" name="test" accept="image/*" required>
+                                <div class="drop-content">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Drag & drop or click to upload</p>
+                                    <span class="file-info">Supported: JPG, PNG, GIF</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="verify-btn">
+                            <i class="fas fa-play"></i>
+                            <span>Start Verification</span>
+                        </button>
+                        <p class="form-note">
+                            <i class="fas fa-info-circle"></i>
+                            Files are processed securely and deleted after verification
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Choose Our System?</h2>
+                    <p>Advanced technology for reliable signature verification</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>AI-Powered</h3>
+                        <p>Uses LineSweep and OCR for feature extraction</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>SVM Classification</h3>
+                        <p>Support Vector Machine algorithm for accurate classification</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Online Security</h3>
+                        <p> internet required, ensuring complete privacy</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Fast Processing</h3>
+                        <p>Instant results with optimized image processing</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" id="about">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>SignatureVerify</h3>
+                        <p>Advanced  signature verification using computer vision and machine learning.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Technology</h4>
+                        <ul>
+                            <li>OCR Features</li>
+                            <li>SVM Classifier</li>
+                            <li>LineSweep</li>
+                            <li>Machine Learning</li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Contact</h4>
+                        <p>Built for academic and professional use</p>
+                        <p>© 2024 All rights reserved</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

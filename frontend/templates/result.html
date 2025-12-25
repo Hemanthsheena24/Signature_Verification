@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Verification Result</h1>
+            <p>Analysis complete using HOG features and SVM classification</p>
+        </header>
+        <div class="result-content">
+            <div class="result-card {{ 'genuine' if result == 'Genuine' else 'forged' }}">
+                <div class="result-icon">
+                    {% if result == 'Genuine' %}
+                    ✅
+                    {% else %}
+                    ❌
+                    {% endif %}
+                </div>
+                <h2>{{ result }}</h2>
+                <p class="result-text">The test signature is {{ result.lower() }}</p>
+                <div class="similarity-score">
+                    <p>Similarity Score: {{ "%.2f"|format(similarity) }}</p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <h3>Verification Analysis</h3>
+                <canvas id="verificationChart" width="400" height="200"></canvas>
+            </div>
+            
+            <div class="details">
+                <h3>Technical Details</h3>
+                <ul>
+                    <li><strong>Algorithm:</strong> Offline Signature Verification using HOG and SVM</li>
+                    <li><strong>Feature Extraction:</strong> Histogram of Oriented Gradients (HOG)</li>
+                    <li><strong>Classification:</strong> Support Vector Machine (SVM)</li>
+                    <li><strong>Preprocessing:</strong> Grayscale, Gaussian Blur, Otsu Thresholding, Resize</li>
+                    <li><strong>Threshold:</strong> {{ "%.2f"|format(threshold) }}</li>
+                </ul>
+            </div>
+            
+            <div class="verify-another-container">
+                <a href="/" class="back-btn">🔄 Verify Another Signature</a>
+            </div>
+        </div>
+        <div class="verify-another-container">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Verify Another Signature</a>
+            <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+        </div>
+    </div>
+    
+    <script>
+        const ctx = document.getElementById('verificationChart').getContext('2d');
+        const similarity = {{ similarity }};
+        const threshold = {{ threshold }};
+        
+        const genuineScore = similarity;
+        const forgedScore = 1 - similarity;
+        
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Genuine', 'Forged'],
+                datasets: [{
+                    label: 'Probability',
+                    data: [genuineScore, forgedScore],
+                    backgroundColor: [
+                        'rgba(76, 175, 80, 0.8)',
+                        'rgba(244, 67, 54, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(76, 175, 80, 1)',
+                        'rgba(244, 67, 54, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 1,
+                        title: {
+                            display: true,
+                            text: 'Probability'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Signature Verification Probabilities'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

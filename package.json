@@ -1,0 +1,24 @@
+{
+  "name": "signature-verification-app",
+  "version": "1.0.0",
+  "description": "Offline Handwritten Signature Verification Web Application",
+  "main": "run.py",
+  "scripts": {
+    "start": "python run.py",
+    "dev": "python run.py",
+    "install-python": "pip install -r backend/requirements.txt"
+  },
+  "keywords": [
+    "signature",
+    "verification",
+    "flask",
+    "python",
+    "machine-learning"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.4.0"
+  },
+  "devDependencies": {}
+}
